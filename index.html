@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>새벽 1시, 현관문 앞의 작은 등불 | 편집행수</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --paper: #ffffff;
+      --ink: #231f20;
+      --muted: #6e6761;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e7e0d6;
+    }
+    body.night {
+      --bg: #12141a;
+      --paper: #1b1f29;
+      --ink: #ece8df;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --border: #2c3240;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hahmlet", "Nanum Myeongjo", "Apple SD Gothic Neo", Georgia, serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cover {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+    .cover h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+    .cover .sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    }
+    .toc button {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toc button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    article {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+    }
+    article .ch {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    article h2 {
+      margin: 0 0 20px;
+      font-size: 21px;
+      line-height: 1.45;
+    }
+    article p {
+      margin: 0 0 16px;
+      font-size: 16px;
+    }
+    article p:last-child { margin-bottom: 0; }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .like-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .like-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .memo-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    }
+    .memo-card h3 { margin: 0 0 10px; font-size: 15px; }
+    .memo-row { display: flex; gap: 8px; }
+    .memo-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .memo-row button {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .memo-list { list-style: none; padding: 0; margin: 14px 0 0; }
+    .memo-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .memo-list li:last-child { border-bottom: none; }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="tag">AI 창작 에세이 · 시·소설·에세이 부문</span>
+      <button class="mode-btn" id="modeBtn" onclick="toggleMode()">🌙 밤 읽기 모드</button>
+    </div>
+
+    <div class="cover">
+      <h1>새벽 1시, 현관문 앞의 작은 등불</h1>
+      <p class="sub">어느 직장인 아빠가 퇴근 후 AI와 함께 건져 올린 네 편의 짧은 기록 · 글 편집행수</p>
+      <div class="toc" id="toc"></div>
+    </div>
+
+    <article id="reader"></article>
+
+    <div class="memo-card">
+      <h3>💬 오늘의 문장 한 줄 남기기</h3>
+      <div class="memo-row">
+        <input id="memoInput" type="text" placeholder="읽고 떠오른 생각이나 오늘의 소회를 적어 보세요" />
+        <button type="button" onclick="addMemo()">남기기</button>
+      </div>
+      <ul class="memo-list" id="memoList"></ul>
+    </div>
+
+    <footer>
+      사람이 겪은 하루의 온도에 AI의 문장 정리를 더해 엮은 창작 에세이집입니다.<br />
+      © 편집행수 (윤찬영) · 제1회 첫선 AI 등단전 출품작
+    </footer>
+  </div>
+
+  <script>
+    const chapters = [
+      {
+        ch: "1장",
+        title: "현관문 센서등이 켜지는 3초",
+        body: [
+          "늦은 밤 현관 비밀번호를 누르고 문을 열면, 천장의 센서등이 3초쯤 뒤늦게 켜진다. 그 짧은 어둠 속에서 가장 먼저 들리는 건 거실 구석 냉장고의 낮은 웅웅거림과, 안방 문틈 너머로 새어 나오는 아이의 고른 숨소리다.",
+          "신발을 벗으며 가방에서 구겨진 영수증과 사원증을 꺼내 놓는다. 낮 동안은 수많은 물류와 숫자, 메신저 알림 속에서 '처리해야 할 일'의 일부로 살았지만, 현관문 안쪽으로 한 걸음 들어서는 순간 나는 다시 누군가의 남편이자 아빠가 된다.",
+          "어른이 된다는 건 거창한 철학을 세우는 일이 아니라, 밖에서 묻혀 온 먼지를 현관 앞에서 조용히 털어내고 잠든 식구들의 이불을 한 번 더 덮어주는 일인지도 모른다."
+        ]
+      },
+      {
+        ch: "2장",
+        title: "장난감 블록 위에 놓인 커피 믹스 한 봉지",
+        body: [
+          "식탁 위에는 아이가 자기 전에 맞춰 놓다 만 알록달록한 블록 성이 그대로 서 있고, 그 옆에는 아내가 놓아둔 작은 포스트잇과 커피 믹스 한 봉지가 놓여 있다. '오늘도 고생 많았어. 국은 데워 먹어.'",
+          "그 짧은 두 줄이 하루 종일 뻣뻣하던 어깨를 한꺼번에 녹여 내린다. 사실 우리가 살아가는 힘의 절반 이상은 거대한 목표가 아니라, 이렇게 누군가 식탁 위에 슬쩍 밀어 놓은 작은 다정함에서 나온다.",
+          "뜨거운 물을 붓고 김이 피어오르는 머그잔을 두 손으로 감싸 쥐었다. 오늘 하루 내가 놓친 것들도 많겠지만, 적어도 내일 아침 아이가 깨어날 때 이 블록 성이 무너지지 않게 조심해서 옆에 앉아야겠다고 생각했다."
+        ]
+      },
+      {
+        ch: "3장",
+        title: "새벽 책상 앞, 말없는 비서에게 건넨 첫 질문",
+        body: [
+          "모두가 잠든 밤 12시 반, 작은 스탠드를 켜고 노트북을 연다. 예전 같으면 머릿속에 맴도는 생각들을 정리하지 못한 채 멍하니 화면만 바라보다 잠들었을 시간이다.",
+          "요즘은 화면 너머에 내 하루를 묵묵히 들어주는 AI 비서가 있다. '오늘 좀 지치는데, 머릿속에 남은 고민들 좀 같이 정리해 줄래?' 두서없이 던진 말에도, 녀석은 차분하게 내 감정의 매듭을 하나씩 풀어서 보여 준다.",
+          "기술이 차갑다고들 하지만, 결국 그 기술을 따뜻하게 만드는 건 그 앞에 앉은 사람의 이야기다. 밤새 써 내려간 짧은 메모들이 모여 어느새 나만의 작은 기록이 되고, 내일을 버틸 수 있는 또 하나의 등불이 된다."
+        ]
+      },
+      {
+        ch: "4장",
+        title: "만료되지 않는 오늘을 위하여",
+        body: [
+          "달력의 날짜는 자정이 지나면 어김없이 바뀌고, 할인 쿠폰이나 로그인 세션은 정해진 시간이 되면 말없이 만료된다. 하지만 아이가 자라는 속도도, 우리가 함께 나눈 저녁 식사의 기억도 쉽게 만료되지 않는다.",
+          "내일 아침이면 또다시 바쁜 출근길이 시작될 것이다. 알람 소리에 눈을 비비고, 차가운 공기를 가르며 일터로 향할 것이다.",
+          "그래도 괜찮다. 현관문을 열면 켜지는 3초 뒤의 불빛처럼, 오늘 내가 기록해 둔 이 작은 문장들이 언젠가 지친 날의 나를 다시 밝혀 줄 테니까."
+        ]
+      }
+    ];
+
+    let idx = 0;
+    const LIKE_KEY = "cheotseon_essay_likes_v1";
+    const MEMO_KEY = "cheotseon_essay_memos_v1";
+
+    function toggleMode() {
+      document.body.classList.toggle("night");
+      const isNight = document.body.classList.contains("night");
+      document.getElementById("modeBtn").textContent = isNight ? "☀️ 낮 읽기 모드" : "🌙 밤 읽기 모드";
+    }
+
+    function getLikes() {
+      try { return JSON.parse(localStorage.getItem(LIKE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function addLike() {
+      const likes = getLikes();
+      likes[idx] = (likes[idx] || 0) + 1;
+      localStorage.setItem(LIKE_KEY, JSON.stringify(likes));
+      render();
+    }
+
+    function go(n) {
+      idx = Math.max(0, Math.min(chapters.length - 1, n));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function render() {
+      const toc = document.getElementById("toc");
+      toc.innerHTML = chapters.map((c, i) => `
+        <button class="${i === idx ? 'active' : ''}" onclick="go(${i})">${c.ch}</button>
+      `).join("");
+
+      const cur = chapters[idx];
+      const likes = getLikes()[idx] || 0;
+      document.getElementById("reader").innerHTML = `
+        <div class="ch">${cur.ch} / ${chapters.length}장</div>
+        <h2>${cur.title}</h2>
+        ${cur.body.map(p => `<p>${p}</p>`).join("")}
+        <div class="nav-row">
+          <button class="nav-btn" onclick="go(${idx - 1})" ${idx === 0 ? "disabled" : ""}>← 이전 장</button>
+          <div class="like-box">
+            <button class="like-btn" onclick="addLike()">🕯️ 공감해요 (${likes})</button>
+          </div>
+          <button class="nav-btn" onclick="go(${idx + 1})" ${idx === chapters.length - 1 ? "disabled" : ""}>다음 장 →</button>
+        </div>
+      `;
+    }
+
+    function addMemo() {
+      const input = document.getElementById("memoInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const memos = JSON.parse(localStorage.getItem(MEMO_KEY) || "[]");
+      memos.unshift({ text, date: new Date().toLocaleDateString("ko-KR") });
+      localStorage.setItem(MEMO_KEY, JSON.stringify(memos.slice(0, 20)));
+      input.value = "";
+      renderMemos();
+    }
+
+    function renderMemos() {
+      const memos = JSON.parse(localStorage.getItem(MEMO_KEY) || "[]");
+      const list = document.getElementById("memoList");
+      if (!memos.length) {
+        list.innerHTML = "<li>첫 번째 독자 한 줄을 남겨 보세요.</li>";
+        return;
+      }
+      list.innerHTML = memos.map(m => `<li>“${m.text}” <small>(${m.date})</small></li>`).join("");
+    }
+
+    render();
+    renderMemos();
+  </script>
+</body>
+</html>
